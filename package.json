@@ -1,0 +1,12 @@
+{
+  "name": "achiva-us-local",
+  "version": "1.0.0",
+  "description": "Copia local estática de achiva-us.com",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx -y http-server . -p 3001 -o"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
