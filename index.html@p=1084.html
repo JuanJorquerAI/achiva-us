@@ -213,7 +213,7 @@ input#wpforms-1454-field_8 {
 				<ul id="menu-1-cc70e99" class="elementor-nav-menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-1277"><a href="index.html" class="elementor-item">Home</a></li>
 <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1308"><a href="index.html@p=1280.html" class="elementor-item">What we do</a></li>
 <li class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-1084 current_page_item menu-item-1095"><a href="index.html@p=1084.html" aria-current="page" class="elementor-item elementor-item-active">How we do it</a></li>
-<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1343"><a href="index.html@p=1204.html" class="elementor-item">Occupational safety</a></li>
+
 <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1100"><a href="index.html@p=1096.html" class="elementor-item">Contact</a></li>
 </ul>			</nav>
 					<div class="elementor-menu-toggle" role="button" tabindex="0" aria-label="Menu Toggle" aria-expanded="false">
@@ -222,7 +222,7 @@ input#wpforms-1454-field_8 {
 				<ul id="menu-2-cc70e99" class="elementor-nav-menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-1277"><a href="index.html" class="elementor-item" tabindex="-1">Home</a></li>
 <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1308"><a href="index.html@p=1280.html" class="elementor-item" tabindex="-1">What we do</a></li>
 <li class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-1084 current_page_item menu-item-1095"><a href="index.html@p=1084.html" aria-current="page" class="elementor-item elementor-item-active" tabindex="-1">How we do it</a></li>
-<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1343"><a href="index.html@p=1204.html" class="elementor-item" tabindex="-1">Occupational safety</a></li>
+
 <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1100"><a href="index.html@p=1096.html" class="elementor-item" tabindex="-1">Contact</a></li>
 </ul>			</nav>
 						</div>
@@ -653,4 +653,60 @@ var lottie_defaultAnimationUrl = {"url":"https:\/\/achiva-us.com\/wp-content\/pl
 			document.body.className = document.body.className.replace('no-js','js');
 		}());
 	</script>
-	</body></html>
+	<!-- FormSubmit.co Integration Script -->
+<script src="wp-content/form-config.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // Obtener el correo electrónico del archivo de configuración centralizado
+    const DESTINATION_EMAIL = window.FORM_DESTINATION_EMAIL || "tu-email@dominio.com"; 
+
+    // Seleccionar todos los formularios del sitio
+    const forms = document.querySelectorAll('form.raven-form');
+    forms.forEach(function(form) {
+        // Asignar el action de FormSubmit con el email destino
+        form.setAttribute('action', 'https://formsubmit.co/' + DESTINATION_EMAIL);
+        form.setAttribute('method', 'POST');
+        
+        // Calcular la ruta al agradecimiento según la ubicación del archivo
+        const isSubpage = window.location.pathname.includes('/contact/') || 
+                          window.location.pathname.includes('/how-we-do-it/') ||
+                          window.location.pathname.includes('/what-we-do/') ||
+                          window.location.pathname.includes('/thanks/');
+        
+        const rootPath = isSubpage ? '../' : './';
+        const agradecimientoPath = rootPath + 'thanks/index.html';
+        
+        // Resolver URL absoluta para la redirección después de enviar
+        const agradecimientoUrl = new URL(agradecimientoPath, window.location.href).href;
+        
+        // Crear input oculto _next para la redirección
+        let nextInput = form.querySelector('input[name="_next"]');
+        if (!nextInput) {
+            nextInput = document.createElement('input');
+            nextInput.type = 'hidden';
+            nextInput.name = '_next';
+            form.appendChild(nextInput);
+        }
+        nextInput.value = agradecimientoUrl;
+        
+        // Renombrar los inputs de nombres cifrados de WP a legibles para el correo
+        const nameField = form.querySelector('input[placeholder*="name"]') || form.querySelector('input[placeholder*="Name"]') || form.querySelector('input[placeholder*="nombre"]') || form.querySelector('input[placeholder*="Nombre"]');
+        if (nameField) nameField.setAttribute('name', 'Name');
+        
+        const emailField = form.querySelector('input[type="email"]');
+        if (emailField) emailField.setAttribute('name', 'Email');
+        
+        const messageField = form.querySelector('textarea[placeholder*="message"]') || form.querySelector('textarea[placeholder*="Message"]') || form.querySelector('textarea[placeholder*="mensaje"]') || form.querySelector('textarea[placeholder*="Mensaje"]');
+        if (messageField) messageField.setAttribute('name', 'Message');
+        
+        // Validar que el usuario haya cambiado el correo de prueba antes de enviar
+        form.addEventListener('submit', function(e) {
+            if (DESTINATION_EMAIL === "tu-email@dominio.com") {
+                e.preventDefault();
+                alert('Please configure your real email address in "wp-content/form-config.js".');
+            }
+        });
+    });
+});
+</script>
+</body></html>
