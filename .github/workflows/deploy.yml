@@ -18,7 +18,7 @@ jobs:
         with:
           switches: -avz --delete --exclude='.git*' --exclude='.DS_Store' --exclude='node_modules' --exclude='package.json' --exclude='package-lock.json' --exclude='README.md' --exclude='.github'
           path: ./
-          remote_path: /home/u549101671/domains/achiva-us.com/public_html/
+          remote_path: /home/u549101671/domains/achiva-us.net/public_html/
           remote_host: ${{ secrets.SSH_HOST }}
           remote_port: ${{ secrets.SSH_PORT }}
           remote_user: ${{ secrets.SSH_USER }}
